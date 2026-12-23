@@ -12,7 +12,7 @@ const Pagination = function (props) {
     : classNames(styles.pagination, styles.end)
 
   return (
-    <div className={paginationClassName}>
+    <nav aria-label="分頁" className={paginationClassName}>
       {previousPage && (
         <div className={styles.paginationLink}>
           <BlogListLink pagenumber={previousPage}>上一頁</BlogListLink>
@@ -23,7 +23,7 @@ const Pagination = function (props) {
           <BlogListLink pagenumber={nextPage}>下一頁</BlogListLink>
         </div>
       )}
-    </div>
+    </nav>
   )
 }
 

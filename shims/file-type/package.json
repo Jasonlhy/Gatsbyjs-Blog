@@ -1,0 +1,11 @@
+{
+  "name": "file-type",
+  "version": "21.3.1-cjs-shim",
+  "private": true,
+  "description": "Adapter exposing the file-type@16 API (fromBuffer/fromFile/fromStream) used by Gatsby, backed by the patched, ESM-only file-type@^21.3.1.",
+  "main": "index.js",
+  "license": "MIT",
+  "dependencies": {
+    "file-type-esm": "npm:file-type@^21.3.1"
+  }
+}

@@ -37,7 +37,7 @@ const IndexPage = function ({ location }) {
       </p>
       <div style={{ maxWidth: "100%", marginBottom: `1.45rem` }}>
         {dogImageUrl ? (
-          <Img src={dogImageUrl} loader={<ListLoader />} />
+          <Img src={dogImageUrl} alt="隨機狗狗照片" loader={<ListLoader />} />
         ) : (
           <ListLoader />
         )}

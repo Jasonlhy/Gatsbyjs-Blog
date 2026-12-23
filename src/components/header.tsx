@@ -48,6 +48,9 @@ const Header = function ({ siteTitle, isFullPageLayout, highlightTab }) {
         <img
           key={"website-logo"}
           src={logo}
+          alt=""
+          width={52}
+          height={50}
           style={{
             marginLeft: "-0.4rem",
             height: "50px",
@@ -78,46 +81,50 @@ const Header = function ({ siteTitle, isFullPageLayout, highlightTab }) {
           </Link>
         </h1>
 
-        <span
-          style={{
-            backgroundColor: isBlogPage ? "#344294" : "inherit",
-            marginLeft: `.5rem`,
-            paddingLeft: ".5rem",
-            paddingRight: ".5rem",
-          }}
-        >
-          <BlogListLink
-            pagenumber={1}
+        <nav aria-label="主要" style={{ display: "flex", alignItems: "center" }}>
+          <span
             style={{
-              color: `white`,
-              textDecoration: `none`,
-              backgroundColor: "inherit",
+              backgroundColor: isBlogPage ? "#344294" : "inherit",
+              marginLeft: `.5rem`,
+              paddingLeft: ".5rem",
+              paddingRight: ".5rem",
             }}
           >
-            文章列表
-          </BlogListLink>
-        </span>
+            <BlogListLink
+              pagenumber={1}
+              aria-current={isBlogPage ? "page" : undefined}
+              style={{
+                color: `white`,
+                textDecoration: `none`,
+                backgroundColor: "inherit",
+              }}
+            >
+              文章列表
+            </BlogListLink>
+          </span>
 
-        {/* TODO extract a HOC */}
-        <span
-          style={{
-            backgroundColor: isReferencePage ? "#344294" : "inherit",
-            marginLeft: `.5rem`,
-            paddingLeft: ".5rem",
-            paddingRight: ".5rem",
-          }}
-        >
-          <Link
-            to="/reference"
+          {/* TODO extract a HOC */}
+          <span
             style={{
-              color: `white`,
-              textDecoration: `none`,
-              backgroundColor: "inherit",
+              backgroundColor: isReferencePage ? "#344294" : "inherit",
+              marginLeft: `.5rem`,
+              paddingLeft: ".5rem",
+              paddingRight: ".5rem",
             }}
           >
-            連結
-          </Link>
-        </span>
+            <Link
+              to="/reference"
+              aria-current={isReferencePage ? "page" : undefined}
+              style={{
+                color: `white`,
+                textDecoration: `none`,
+                backgroundColor: "inherit",
+              }}
+            >
+              連結
+            </Link>
+          </span>
+        </nav>
       </div>
     </header>
   )

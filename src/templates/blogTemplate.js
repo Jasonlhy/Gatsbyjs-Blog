@@ -52,11 +52,16 @@ export default function Template ({
                 </h1>
                 <TagList tags={frontmatter.tags} />
                 <div style={{ fontSize: "80%" }}>
-                  <time style={{ marginRight: "1rem" }}>
+                  <time
+                    dateTime={frontmatter.date}
+                    style={{ marginRight: "1rem" }}
+                  >
                     建立: {frontmatter.date}
                   </time>
                   {frontmatter.update && (
-                    <time>更新: {frontmatter.update}</time>
+                    <time dateTime={frontmatter.update}>
+                      更新: {frontmatter.update}
+                    </time>
                   )}
                 </div>
 

@@ -31,6 +31,8 @@ function SEO ({ description, lang, meta, keywords, title }) {
     // JSX Fragment
     <>
       <Helmet>
+        <link rel="preconnect" href="https://use.typekit.net" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://p.typekit.net" crossOrigin="anonymous" />
         <link rel="stylesheet" href="https://use.typekit.net/ire8mgb.css" />
 
         <script>

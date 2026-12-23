@@ -2,13 +2,11 @@ import React from "react"
 import { Link } from "gatsby"
 import PropTypes from "prop-types"
 
-const BlogListLink = props => {
-  const { pagenumber } = props
-
+const BlogListLink = ({ pagenumber, ...rest }) => {
   return pagenumber && pagenumber > 1 ? (
-    <Link to={`/blogs/${pagenumber}`} {...props} />
+    <Link to={`/blogs/${pagenumber}`} {...rest} />
   ) : (
-    <Link to={`/blogs`} {...props} />
+    <Link to={`/blogs`} {...rest} />
   )
 }
 

@@ -91,7 +91,7 @@ const TableOfContent = function (props) {
   ])
 
   const tocContent = (
-    <nav>
+    <nav aria-label="文章目錄">
       <div
         style={{
           background: "#d81b60",
@@ -125,19 +125,26 @@ const TableOfContent = function (props) {
     ) : (
       <>
         <Container
+          id="toc-phone-panel"
           className={classNames(styles.toc, styles.tocPhone)}
           data-menu={menuState}
           onClick={handleTocClickMobile}
+          // Keep the visually hidden menu out of the tab order / accessibility tree
+          {...({ inert: isFloatingMenuOpen ? undefined : "" } as any)}
         >
           <div className={styles.center}>{tocContent}</div>
         </Container>
-        <div
+        <button
+          type="button"
           className={styles.floatingMenu}
           data-menu={menuState}
+          aria-label="文章目錄"
+          aria-expanded={isFloatingMenuOpen}
+          aria-controls="toc-phone-panel"
           onClick={handleToggleMenu}
         >
-          <img className={styles.sign} src={addIcon} />
-        </div>
+          <img className={styles.sign} src={addIcon} alt="" />
+        </button>
       </>
     )
 

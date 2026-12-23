@@ -1,6 +1,5 @@
 import React from "react"
 import { Link } from "gatsby"
-import ReactDOM from "react-dom"
 import classNames from "classnames"
 
 import { ShadowContainer } from "../components/containers"
@@ -20,23 +19,19 @@ class BlogItem extends React.Component {
   constructor (props) {
     super(props)
     this.state = {}
+    this.rootRef = React.createRef()
   }
 
   scrollToFocus () {
     const { isFocus } = this.props
 
     if (isFocus) {
-      const focusBlogItem = ReactDOM.findDOMNode(this)
+      const focusBlogItem = this.rootRef.current
 
       // Request browser to scroll as soon as possible
-      let requestAnimationFrame =
-        window.requestAnimationFrame ||
-        window.mozRequestAnimationFrame ||
-        window.webkitRequestAnimationFrame ||
-        window.msRequestAnimationFrame
       setTimeout(function () {
         requestAnimationFrame(function () {
-          focusBlogItem.scrollIntoView()
+          focusBlogItem?.scrollIntoView()
         })
       }, 0)
     }
@@ -67,8 +62,8 @@ class BlogItem extends React.Component {
 
     return (
       <div
+        ref={this.rootRef}
         className={styles.blogItemLink}
-        to={slug}
         data-slug={slug}
         onClick={navigateHandler}
       >
@@ -90,8 +85,10 @@ class BlogItem extends React.Component {
                 <h2 itemProp="name">{title}</h2>
                 <TagList tags={tags} isClickable={false} />
                 <div style={{ fontSize: "80%" }}>
-                  <time style={{ marginRight: "1rem" }}>建立: {date}</time>
-                  {update && <time>更新: {update}</time>}
+                  <time dateTime={date} style={{ marginRight: "1rem" }}>
+                    建立: {date}
+                  </time>
+                  {update && <time dateTime={update}>更新: {update}</time>}
                 </div>
               </div>
 
