@@ -1,6 +1,6 @@
 {
   "name": "sharp",
-  "version": "0.35.6-engine-shim",
+  "version": "0.35.6",
   "private": true,
   "description": "Runtime-require wrapper around patched sharp@^0.35.6 so Gatsby's query-engine webpack bundler does not relocate sharp's .node binary away from @img/sharp-libvips-*.",
   "main": "index.js",

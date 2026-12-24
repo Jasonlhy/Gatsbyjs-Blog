@@ -1,6 +1,6 @@
 {
   "name": "domutils",
-  "version": "4.1.2-compat-shim",
+  "version": "4.1.2",
   "private": true,
   "description": "Compatibility shim exposing the patched, ESM-only domutils@^4.1.2 with the domutils@2/3 API (re-exported domhandler node guards + findOneChild) still used by css-select, cheerio and renderkid.",
   "main": "index.js",
