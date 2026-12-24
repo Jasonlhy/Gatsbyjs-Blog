@@ -103,7 +103,7 @@ class BlogListPage extends React.Component {
 export const pageQuery = graphql`
   query($limit: Int!, $skip: Int!) {
     allMarkdownRemark(
-      sort: { order: DESC, fields: [frontmatter___date] }
+      sort: { frontmatter: { date: DESC } }
       limit: $limit
       skip: $skip
     ) {

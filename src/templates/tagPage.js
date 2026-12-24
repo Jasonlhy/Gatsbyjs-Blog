@@ -74,7 +74,7 @@ export default function TagPage ({ pageContext, data, location }) {
 export const pageQuery = graphql`
   query($tag: String!) {
     allMarkdownRemark(
-      sort: { order: DESC, fields: [frontmatter___date] }
+      sort: { frontmatter: { date: DESC } }
       filter: { frontmatter: { tags: { in: [$tag] } } }
     ) {
       edges {
@@ -91,7 +91,7 @@ export const pageQuery = graphql`
           }
         }
       }
-      group(field: frontmatter___tags) {
+      group(field: { frontmatter: { tags: SELECT } }) {
         fieldValue
         totalCount
       }

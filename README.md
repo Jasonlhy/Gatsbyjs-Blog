@@ -1,5 +1,5 @@
 - `Gatsbyjs 5`
-- `Node 18`
+- `Node >= 20.19`
 - `axios`: A promise-based HTTP client for making requests to APIs.
 - `classnames`: A utility for conditionally joining class names together.
 - `gatsby`: A framework for building fast static websites using React.
