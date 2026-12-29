@@ -53,27 +53,45 @@ const BlogLayout = ({ header, left, right }) => {
             isFullPageLayout={true}
             highlightTab="blogs"
           />
-          <div className="layoutSmallScreenPadding">
+          <div
+            className="layoutSmallScreenPadding"
+            style={{
+              margin: "0 auto",
+              maxWidth: 1320,
+            }}
+          >
             <div className="layout-header">{header}</div>
 
-            <div style={{ display: "flex", marginBottom: "1rem" }}>
-              <main style={{ minWidth: "250px", flex: "1 0 250px" }}>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "flex-start",
+                gap: displayType === "Desktop" ? "1.5rem" : 0,
+                marginBottom: "1rem",
+              }}
+            >
+              <main style={{ minWidth: 0, flex: "1 1 auto" }}>
                 {left}
               </main>
 
-              {displayType === "Desktop"
-                ? <div
+              {displayType === "Desktop" ? (
+                <aside
                   style={{
-                    flex: "0 0 250px",
-                    marginLeft: "1.0875rem",
-                    boxShadow: "rgba(0, 0, 0, 0.15) 0px 0px 2px",
-                    marginRight: "-1.0875rem",
-                    backgroundColor: "#f6f8fa",
+                    flex: "0 0 268px",
+                    position: "sticky",
+                    top: "4.75rem",
+                    borderRadius: "var(--radius-lg)",
+                    border: "1px solid var(--border-subtle)",
+                    boxShadow: "var(--shadow-sm)",
+                    backgroundColor: "var(--bg-surface)",
+                    overflow: "hidden",
                   }}
                 >
                   {right}
-                </div>
-                : right}
+                </aside>
+              ) : (
+                right
+              )}
             </div>
 
             <Footer />

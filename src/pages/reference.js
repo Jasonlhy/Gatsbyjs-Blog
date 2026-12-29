@@ -2,23 +2,35 @@ import React from "react"
 
 import Layout from "../components/layout"
 import SEO from "../components/seo"
+import { ShadowContainer } from "../components/containers"
 
-const ReferencePage = function ({ location }) {
+const ReferencePage = function () {
   return (
-    <Layout>
-      <SEO title="Left For J" keywords={[`gatsby`, `application`, `react`]} />
-      <div>
-        <ol>
+    <Layout highlightTab="reference">
+      <SEO title="連結" keywords={[`gatsby`, `reference`, `links`]} />
+      <h1 className="page-title">連結</h1>
+      <ShadowContainer>
+        <ol style={{ marginBottom: 0 }}>
           <li>
-            <a href="https://google.github.io/styleguide">Google Style Guide</a>
+            <a
+              href="https://google.github.io/styleguide"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Google Style Guide
+            </a>
           </li>
           <li>
-            <a href="https://tachingchen.com/tw/blog/how-to-do-a-code-review-by-google-1/?fbclid=IwAR0I0V0LJKZBjmDXj-tXVz_jkwyHX_zUvy1IN592zdkSkIBBTKm2K1LG9UM">
+            <a
+              href="https://tachingchen.com/tw/blog/how-to-do-a-code-review-by-google-1/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Google 如何進行 Code Review - 1
             </a>
           </li>
         </ol>
-      </div>
+      </ShadowContainer>
     </Layout>
   )
 }

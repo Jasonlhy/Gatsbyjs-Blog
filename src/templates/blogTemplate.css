@@ -1,14 +1,12 @@
 /**
- * Work with the prism-coy.css
+ * Article template refinements working with PrismJS and global tokens
  */
 
-/* Remove the weird box-shadow */
 pre[class*="language-"]:before,
 pre[class*="language-"]:after {
   box-shadow: none;
 }
 
-/* Inline code outside code block */
 :not(pre) > code[class*="language-"] {
   margin-left: 0.2em;
   margin-right: 0.2em;
@@ -17,20 +15,23 @@ pre[class*="language-"]:after {
 
 .blog-heading-container {
   padding-top: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
 }
 
 .blog-heading h1 {
-  /* color: #c41026; */
-  color: #d81b60;
+  color: var(--text-primary);
+  margin-top: 0;
+  margin-bottom: 0.65rem;
 }
 
 .blog-post-content {
-  background-color: #fff;
+  background-color: transparent;
+  color: var(--text-secondary);
 }
 
 .blog-post-content blockquote {
-  margin-left: 1.0875rem !important;
-  padding-left: 0.4em;
-  border-left: 0.3em solid #979797;
-  padding-left: 0.4em;
+  margin-left: 0 !important;
+  padding: 0.75rem 1.25rem;
+  border-left: 3px solid var(--accent);
 }

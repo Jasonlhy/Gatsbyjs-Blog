@@ -18,14 +18,7 @@ export default function (props) {
     )
   } else {
     return (
-      <span
-        key={tag}
-        className={styles.label}
-        style={{
-          // hard code first
-          color: "#757de8",
-        }}
-      >
+      <span key={tag} className={styles.label}>
         {tag}
         {count && ` (${count})`}
       </span>

@@ -13,7 +13,7 @@ import Header from "./header"
 import Footer from "./footer"
 import "./layout.css"
 
-const Layout = ({ children, location }) => (
+const Layout = ({ children, location, highlightTab }) => (
   <StaticQuery
     query={graphql`
       query SiteTitleQuery {
@@ -26,13 +26,17 @@ const Layout = ({ children, location }) => (
     `}
     render={data => (
       <>
-        <Header siteTitle={data.site.siteMetadata.title} location={location} />
+        <Header
+          siteTitle={data.site.siteMetadata.title}
+          location={location}
+          highlightTab={highlightTab}
+        />
         <div
           className="layoutSmallScreenPadding"
           style={{
             margin: `0 auto`,
-            maxWidth: 960,
-            padding: `0px 1.0875rem 1.45rem`,
+            maxWidth: 1040,
+            padding: `0px 1.25rem 1.45rem`,
             paddingTop: 0,
           }}
         >

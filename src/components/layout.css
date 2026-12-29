@@ -27,7 +27,7 @@ pre[class*="language-"] > code {
 }
 
 a.gatsby-resp-image-link:hover {
-  background-color: white;
+  background-color: transparent;
 }
 
 /*

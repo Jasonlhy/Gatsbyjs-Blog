@@ -67,7 +67,7 @@ class BlogListPage extends React.Component {
     const nextPage = currentPage === numPages ? undefined : currentPage + 1
 
     return (
-      <Layout>
+      <Layout highlightTab="blogs">
         <SEO title="文章列表" keywords={[`programming`, `blog`, `life`]} />
         <h1 className="page-title">文章列表 - 頁 {currentPage}</h1>
 

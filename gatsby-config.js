@@ -4,6 +4,55 @@
  * See: https://www.gatsbyjs.com/docs/reference/config-files/gatsby-config/
  */
 
+const { execSync } = require("child_process")
+
+function getGitMeta() {
+  const safeExec = cmd => {
+    try {
+      return execSync(cmd, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim()
+    } catch {
+      return ""
+    }
+  }
+
+  const fullHash =
+    safeExec("git rev-parse HEAD") || process.env.AWS_COMMIT_ID || ""
+  const shortHash =
+    safeExec("git rev-parse --short HEAD") ||
+    (fullHash ? fullHash.slice(0, 7) : "dev")
+  const updatedIso =
+    safeExec("git log -1 --format=%cI") || new Date().toISOString()
+
+  const updatedDate = new Date(updatedIso)
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Hong_Kong",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  })
+    .formatToParts(updatedDate)
+    .reduce((acc, p) => {
+      acc[p.type] = p.value
+      return acc
+    }, {})
+
+  const updatedAtDisplay = `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute} HKT`
+
+  return {
+    gitCommit: shortHash,
+    gitCommitUrl: fullHash
+      ? `https://github.com/Jasonlhy/Gatsbyjs-Blog/commit/${fullHash}`
+      : `https://github.com/Jasonlhy/Gatsbyjs-Blog`,
+    updatedAt: updatedIso,
+    updatedAtDisplay,
+  }
+}
+
+const gitMeta = getGitMeta()
+
 /**
  * @type {import('gatsby').GatsbyConfig}
  */
@@ -13,6 +62,7 @@ module.exports = {
     description: `Just some recodings`,
     author: `jasonlhy`,
     siteUrl: `https://jasonlhy.com`,
+    ...gitMeta,
   },
   plugins: [
     `gatsby-plugin-image`,
@@ -89,13 +139,11 @@ module.exports = {
     {
       resolve: `gatsby-plugin-manifest`,
       options: {
-        name: `gatsby-starter-default`,
-        short_name: `starter`,
+        name: `Life 4 J`,
+        short_name: `Life 4 J`,
         start_url: `/`,
-        background_color: `#663399`,
-        // This will impact how browsers show your PWA/website
-        // https://css-tricks.com/meta-theme-color-and-trickery/
-        // theme_color: `#663399`,
+        background_color: `#f6f5f2`,
+        theme_color: `#0f766e`,
         display: `minimal-ui`,
         icon: `src/images/gatsby-icon.png`, // This path is relative to the root of the site.
       },

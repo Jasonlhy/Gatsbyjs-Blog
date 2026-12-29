@@ -1,14 +1,13 @@
 import React from "react"
 import PropTypes from "prop-types"
 
-// TODO: Hard code
 const containerStyle = {
-  marginLeft: "-1.0875rem",
-  marginRight: "-1.0875rem",
+  marginLeft: 0,
+  marginRight: 0,
 }
 
 /**
- * Outer Container with -1.0875rem marginLeft, marginRight
+ * Outer Container aligned with the main layout grid
  * Pass the props directly to div container
  */
 const OuterContainer = props => {
