@@ -20,3 +20,22 @@
 - `react-dom`: The entry point of the DOM-related rendering paths in React.
 - `react-helmet`: A component for managing changes to the document head.
 - `react-image`: A React component for displaying images.
+
+## Local Development
+
+```bash
+nvm use # Node 22 (see .nvmrc)
+npm ci
+npm run develop
+```
+
+Build production static output into `public/`:
+
+```bash
+npm run build
+```
+
+## Deployment (AWS Amplify Gen 2)
+
+- Build image: **Amazon Linux:2023** (Node.js 22)
+- Build spec: [`amplify.yml`](./amplify.yml) (runs `npm ci` + `npm run build` and deploys `public/`)
