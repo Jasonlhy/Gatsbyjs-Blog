@@ -34,12 +34,12 @@
 }
 
 .blog-item-info > h2 {
-  color: var(--text-primary);
+  color: var(--accent-crimson);
   transition: color 0.18s ease;
 }
 
 .blog-item:hover .blog-item-info > h2 {
-  color: var(--accent);
+  color: var(--accent-crimson-hover);
 }
 
 .blog-item-link {

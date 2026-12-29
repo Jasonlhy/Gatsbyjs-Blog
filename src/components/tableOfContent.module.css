@@ -85,7 +85,7 @@
   width: 54px;
   height: 54px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--accent-crimson);
   position: fixed;
   bottom: 32px;
   right: 1.25rem;
@@ -104,13 +104,13 @@
 }
 
 .floating-menu:focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--accent-crimson);
   outline-offset: 3px;
 }
 
 .floating-menu .sign {
   border-radius: 50%;
-  color: var(--accent-contrast);
+  color: var(--accent-crimson-contrast);
   padding: 0;
   margin: 0;
   display: inline-block;
@@ -118,7 +118,7 @@
 }
 
 .floating-menu:hover {
-  background: var(--accent-hover);
+  background: var(--accent-crimson-hover);
 }
 
 .floating-menu[data-menu="open"] {

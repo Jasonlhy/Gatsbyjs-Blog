@@ -1,63 +1,79 @@
 /* ==========================================================================
-   Life 4 J — 2027 Editorial Design System & Global Styles
+   Life 4 J — 2027 Editorial Design System
+   Original Royal Cobalt × Crimson Rose with JoJo Gold Accents
    ========================================================================== */
 
 :root {
   /* Palette primitives */
-  --bg-canvas-light: #f6f5f2;
-  --bg-canvas-dark: #101215;
+  --bg-canvas-light: #f6f6fa;
+  --bg-canvas-dark: #0e1018;
 
   --bg-surface-light: #ffffff;
-  --bg-surface-dark: #181b20;
+  --bg-surface-dark: #161925;
 
-  --bg-subtle-light: #eceae4;
-  --bg-subtle-dark: #232730;
+  --bg-subtle-light: #eceef7;
+  --bg-subtle-dark: #202436;
 
-  --bg-header-light: rgba(246, 245, 242, 0.84);
-  --bg-header-dark: rgba(16, 18, 21, 0.84);
+  --bg-header-light: rgba(246, 246, 250, 0.86);
+  --bg-header-dark: rgba(14, 16, 24, 0.86);
 
-  --text-primary-light: #16181d;
-  --text-primary-dark: #eef0f4;
+  --text-primary-light: #141624;
+  --text-primary-dark: #f0f2f8;
 
-  --text-secondary-light: #4a505c;
-  --text-secondary-dark: #b6beca;
+  --text-secondary-light: #434861;
+  --text-secondary-dark: #b8bfd4;
 
-  --text-muted-light: #666d7a;
-  --text-muted-dark: #8e98a8;
+  --text-muted-light: #626884;
+  --text-muted-dark: #8d96b0;
 
-  --accent-light: #0f766e;
-  --accent-dark: #2dd4bf;
+  /* Primary: Original Royal Cobalt Indigo */
+  --accent-light: #3949ab;
+  --accent-dark: #7c96ff;
 
-  --accent-hover-light: #115e59;
-  --accent-hover-dark: #5eead4;
+  --accent-hover-light: #283593;
+  --accent-hover-dark: #9db1ff;
 
   --accent-contrast-light: #ffffff;
-  --accent-contrast-dark: #072725;
+  --accent-contrast-dark: #0d1120;
 
-  --accent-soft-light: rgba(15, 118, 110, 0.1);
-  --accent-soft-dark: rgba(45, 212, 191, 0.14);
+  --accent-soft-light: rgba(57, 73, 171, 0.1);
+  --accent-soft-dark: rgba(124, 150, 255, 0.16);
 
-  --accent-warm-light: #c2410c;
-  --accent-warm-dark: #fb923c;
+  /* Secondary: Original & JoJo Giorno Crimson Rose */
+  --accent-crimson-light: #d81b60;
+  --accent-crimson-dark: #ff5c93;
 
-  --border-subtle-light: rgba(22, 24, 29, 0.09);
-  --border-subtle-dark: rgba(255, 255, 255, 0.09);
+  --accent-crimson-hover-light: #b81550;
+  --accent-crimson-hover-dark: #ff7aa8;
 
-  --border-strong-light: rgba(22, 24, 29, 0.18);
-  --border-strong-dark: rgba(255, 255, 255, 0.18);
+  --accent-crimson-contrast-light: #ffffff;
+  --accent-crimson-contrast-dark: #240613;
 
-  --code-bg-light: #f2f1ec;
-  --code-bg-dark: #1d2129;
+  --accent-crimson-soft-light: rgba(216, 27, 96, 0.1);
+  --accent-crimson-soft-dark: rgba(255, 92, 147, 0.16);
 
-  --shadow-sm-light: 0 1px 2px rgba(16, 18, 21, 0.05),
-    0 4px 12px rgba(16, 18, 21, 0.03);
-  --shadow-sm-dark: 0 1px 2px rgba(0, 0, 0, 0.35),
-    0 4px 12px rgba(0, 0, 0, 0.22);
+  /* JoJo Golden Wind accent */
+  --accent-gold-light: #d4940a;
+  --accent-gold-dark: #f5c451;
 
-  --shadow-md-light: 0 4px 12px rgba(16, 18, 21, 0.07),
-    0 12px 28px rgba(16, 18, 21, 0.05);
-  --shadow-md-dark: 0 4px 14px rgba(0, 0, 0, 0.45),
-    0 12px 30px rgba(0, 0, 0, 0.32);
+  --border-subtle-light: rgba(20, 22, 36, 0.09);
+  --border-subtle-dark: rgba(240, 242, 248, 0.09);
+
+  --border-strong-light: rgba(20, 22, 36, 0.18);
+  --border-strong-dark: rgba(240, 242, 248, 0.18);
+
+  --code-bg-light: #f1f2f8;
+  --code-bg-dark: #1b1f2e;
+
+  --shadow-sm-light: 0 1px 2px rgba(20, 22, 36, 0.05),
+    0 4px 14px rgba(57, 73, 171, 0.04);
+  --shadow-sm-dark: 0 1px 2px rgba(0, 0, 0, 0.4),
+    0 4px 14px rgba(0, 0, 0, 0.25);
+
+  --shadow-md-light: 0 4px 14px rgba(20, 22, 36, 0.07),
+    0 12px 30px rgba(57, 73, 171, 0.08);
+  --shadow-md-dark: 0 4px 16px rgba(0, 0, 0, 0.5),
+    0 12px 32px rgba(0, 0, 0, 0.35);
 
   /* Fallback assignments for browsers without light-dark() */
   --bg-canvas: var(--bg-canvas-light);
@@ -71,7 +87,11 @@
   --accent-hover: var(--accent-hover-light);
   --accent-contrast: var(--accent-contrast-light);
   --accent-soft: var(--accent-soft-light);
-  --accent-warm: var(--accent-warm-light);
+  --accent-crimson: var(--accent-crimson-light);
+  --accent-crimson-hover: var(--accent-crimson-hover-light);
+  --accent-crimson-contrast: var(--accent-crimson-contrast-light);
+  --accent-crimson-soft: var(--accent-crimson-soft-light);
+  --accent-gold: var(--accent-gold-light);
   --border-subtle: var(--border-subtle-light);
   --border-strong: var(--border-strong-light);
   --code-bg: var(--code-bg-light);
@@ -92,7 +112,7 @@
   /* Native UI theme adaptation */
   color-scheme: light dark;
   accent-color: var(--accent);
-  scrollbar-color: light-dark(#9aa0aa, #4b5260) light-dark(#eceae4, #181b20);
+  scrollbar-color: light-dark(#9399b4, #49506b) light-dark(#eceef7, #161925);
 }
 
 /* Reflect user theme override stored in <meta name="color-scheme"> */
@@ -121,7 +141,11 @@
     --accent-hover: var(--accent-hover-dark);
     --accent-contrast: var(--accent-contrast-dark);
     --accent-soft: var(--accent-soft-dark);
-    --accent-warm: var(--accent-warm-dark);
+    --accent-crimson: var(--accent-crimson-dark);
+    --accent-crimson-hover: var(--accent-crimson-hover-dark);
+    --accent-crimson-contrast: var(--accent-crimson-contrast-dark);
+    --accent-crimson-soft: var(--accent-crimson-soft-dark);
+    --accent-gold: var(--accent-gold-dark);
     --border-subtle: var(--border-subtle-dark);
     --border-strong: var(--border-strong-dark);
     --code-bg: var(--code-bg-dark);
@@ -150,7 +174,23 @@
       var(--accent-contrast-dark)
     );
     --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
-    --accent-warm: light-dark(var(--accent-warm-light), var(--accent-warm-dark));
+    --accent-crimson: light-dark(
+      var(--accent-crimson-light),
+      var(--accent-crimson-dark)
+    );
+    --accent-crimson-hover: light-dark(
+      var(--accent-crimson-hover-light),
+      var(--accent-crimson-hover-dark)
+    );
+    --accent-crimson-contrast: light-dark(
+      var(--accent-crimson-contrast-light),
+      var(--accent-crimson-contrast-dark)
+    );
+    --accent-crimson-soft: light-dark(
+      var(--accent-crimson-soft-light),
+      var(--accent-crimson-soft-dark)
+    );
+    --accent-gold: light-dark(var(--accent-gold-light), var(--accent-gold-dark));
     --border-subtle: light-dark(
       var(--border-subtle-light),
       var(--border-subtle-dark)
@@ -191,7 +231,7 @@ body {
 }
 
 ::selection {
-  background-color: var(--accent-soft);
+  background-color: var(--accent-crimson-soft);
   color: var(--text-primary);
 }
 
@@ -204,7 +244,7 @@ a {
 }
 
 a:hover {
-  color: var(--accent-hover);
+  color: var(--accent-crimson);
   text-decoration: underline;
 }
 
@@ -282,7 +322,7 @@ li > p {
 blockquote {
   margin: 1.5rem 0;
   padding: 0.75rem 1.25rem;
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--accent-gold);
   background-color: var(--bg-subtle);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   color: var(--text-secondary);
@@ -342,8 +382,8 @@ samp {
 :not(pre) > code {
   padding: 0.14em 0.42em;
   border-radius: 6px;
-  background-color: var(--code-bg) !important;
-  color: var(--accent-warm) !important;
+  background-color: var(--accent-crimson-soft) !important;
+  color: var(--accent-crimson) !important;
   border: 1px solid var(--border-subtle) !important;
   font-size: 0.85em;
 }
@@ -368,13 +408,13 @@ pre[class*="language-"] > code {
   line-height: 1.65;
 }
 
-/* Dark-mode Prism syntax token readability */
+/* Dark-mode Prism syntax token readability (Cobalt × Rose × Gold) */
 @media (prefers-color-scheme: dark) {
   :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
     code[class*="language-"],
   :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
     pre[class*="language-"] {
-    color: #e2e8f0 !important;
+    color: #e6eaf5 !important;
     text-shadow: none !important;
   }
 
@@ -386,12 +426,12 @@ pre[class*="language-"] > code {
     .token.doctype,
   :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
     .token.cdata {
-    color: #7f8ca3 !important;
+    color: #7c85a3 !important;
   }
 
   :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
     .token.punctuation {
-    color: #94a3b8 !important;
+    color: #9ba3bd !important;
   }
 
   :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
@@ -406,7 +446,7 @@ pre[class*="language-"] > code {
     .token.constant,
   :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
     .token.symbol {
-    color: #fb923c !important;
+    color: #ff6b9d !important;
   }
 
   :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
@@ -419,7 +459,7 @@ pre[class*="language-"] > code {
     .token.char,
   :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
     .token.builtin {
-    color: #5eead4 !important;
+    color: #f5c451 !important;
   }
 
   :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
@@ -438,14 +478,14 @@ pre[class*="language-"] > code {
     .token.attr-value,
   :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
     .token.keyword {
-    color: #60a5fa !important;
+    color: #7c96ff !important;
   }
 
   :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
     .token.function,
   :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
     .token.class-name {
-    color: #facc15 !important;
+    color: #67d2ff !important;
   }
 }
 
@@ -453,7 +493,7 @@ pre[class*="language-"] > code {
   code[class*="language-"],
 :root:has(> head > meta[name="color-scheme"][content="dark"])
   pre[class*="language-"] {
-  color: #e2e8f0 !important;
+  color: #e6eaf5 !important;
   text-shadow: none !important;
 }
 
@@ -461,12 +501,12 @@ pre[class*="language-"] > code {
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .token.prolog,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .token.doctype,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .token.cdata {
-  color: #7f8ca3 !important;
+  color: #7c85a3 !important;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"])
   .token.punctuation {
-  color: #94a3b8 !important;
+  color: #9ba3bd !important;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .token.property,
@@ -475,7 +515,7 @@ pre[class*="language-"] > code {
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .token.number,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .token.constant,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .token.symbol {
-  color: #fb923c !important;
+  color: #ff6b9d !important;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .token.selector,
@@ -483,7 +523,7 @@ pre[class*="language-"] > code {
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .token.string,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .token.char,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .token.builtin {
-  color: #5eead4 !important;
+  color: #f5c451 !important;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .token.operator,
@@ -496,13 +536,13 @@ pre[class*="language-"] > code {
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .token.atrule,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .token.attr-value,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .token.keyword {
-  color: #60a5fa !important;
+  color: #7c96ff !important;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .token.function,
 :root:has(> head > meta[name="color-scheme"][content="dark"])
   .token.class-name {
-  color: #facc15 !important;
+  color: #67d2ff !important;
 }
 
 /* Forced Colors (Windows High Contrast) support */
@@ -511,6 +551,7 @@ pre[class*="language-"] > code {
     --border-subtle: CanvasText;
     --border-strong: CanvasText;
     --accent: LinkText;
+    --accent-crimson: LinkText;
   }
 }
 

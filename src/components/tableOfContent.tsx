@@ -94,15 +94,14 @@ const TableOfContent = function (props) {
     <nav aria-label="文章目錄">
       <div
         style={{
-          background: "var(--bg-subtle)",
-          borderBottom: "1px solid var(--border-subtle)",
+          background: "var(--accent-crimson)",
           margin: "-1.0875rem -1.0875rem 0.9rem",
           padding: "0.85rem 1.1rem",
         }}
       >
         <h3
           style={{
-            color: "var(--text-primary)",
+            color: "var(--accent-crimson-contrast)",
             fontSize: "0.95rem",
             margin: 0,
           }}

@@ -311,7 +311,13 @@ const IndexPage = function ({ data }) {
                       }}
                     />
                     {mode !== "newest" && (
-                      <span className={styles.rankBadge}>#{track.rank}</span>
+                      <span
+                        className={`${styles.rankBadge} ${
+                          track.rank <= 3 ? styles.rankBadgeTop : ""
+                        }`}
+                      >
+                        #{track.rank}
+                      </span>
                     )}
                     {track.previewUrl && (
                       <button

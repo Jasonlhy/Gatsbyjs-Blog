@@ -9,6 +9,18 @@
   margin-bottom: 1.5rem;
 }
 
+.header::before {
+  content: "";
+  display: block;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--accent) 0%,
+    var(--accent-crimson) 62%,
+    var(--accent-gold) 100%
+  );
+}
+
 .inner {
   display: flex;
   align-items: center;
