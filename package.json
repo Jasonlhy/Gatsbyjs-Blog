@@ -39,13 +39,18 @@
     "lodash": "$lodash",
     "immutable": "^3.8.4",
     "tmp": "^0.2.7",
-    "path-to-regexp@<0.1.13": "^0.1.13",
-    "cookie@<0.7.0": "^0.7.2",
+    "path-to-regexp": "0.1.13",
+    "cookie": "^0.7.2",
     "renderkid": "^3.0.0",
     "css-what": "^8.1.0",
-    "parse5@>=7.0.0 <8.1.1": "^8.1.1",
+    "cheerio@1.0.0-rc.12": {
+      "parse5": "^8.1.1"
+    },
+    "parse5-htmlparser2-tree-adapter": {
+      "parse5": "^8.1.1"
+    },
     "serialize-javascript": "^7.1.6",
-    "uuid@<11.1.1": "^11.1.1",
+    "uuid": "^11.1.1",
     "webpack": "^5.114.2",
     "webpack-dev-middleware": "^7.4.6",
     "sharp": "$sharp",
