@@ -1,18 +1,19 @@
 .blog-item {
-  margin-top: 1.25rem;
+  margin-top: 1.35rem;
   background-color: var(--bg-surface);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.16s ease, box-shadow 0.16s ease,
+    border-color 0.16s ease;
 }
 
 .blog-item:hover {
-  transform: translateY(-2px);
+  transform: translate(-2px, -2px);
   box-shadow: var(--shadow-md);
-  border-color: var(--accent) !important;
+  border-color: var(--jojo-violet) !important;
 }
 
 .blog-item-focus {
-  border-color: var(--accent) !important;
-  box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-md) !important;
+  border-color: var(--jojo-gold) !important;
+  box-shadow: 5px 5px 0 var(--jojo-gold) !important;
 }
 
 .blog-item .except-container {
@@ -34,12 +35,12 @@
 }
 
 .blog-item-info > h2 {
-  color: var(--accent-crimson);
-  transition: color 0.18s ease;
+  color: var(--jojo-violet);
+  transition: color 0.16s ease;
 }
 
 .blog-item:hover .blog-item-info > h2 {
-  color: var(--accent-crimson-hover);
+  color: var(--jojo-crimson);
 }
 
 .blog-item-link {

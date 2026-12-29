@@ -48,21 +48,23 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-  background-color: var(--bg-subtle);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-secondary);
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-sm);
+  background-color: #131524;
+  border: 1.5px solid #f4c430;
+  color: #f4c430;
   font-family: var(--font-mono);
   font-size: 0.78rem;
+  font-weight: 600;
   text-decoration: none;
-  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+  transition: background-color 0.16s ease, color 0.16s ease,
+    box-shadow 0.16s ease;
 }
 
 .versionBadge:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background-color: var(--accent-soft);
+  background-color: #f4c430;
+  color: #131524;
+  box-shadow: 2px 2px 0 #5b21b6;
   text-decoration: none;
 }
 

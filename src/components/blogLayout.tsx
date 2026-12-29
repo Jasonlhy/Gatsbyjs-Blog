@@ -79,9 +79,9 @@ const BlogLayout = ({ header, left, right }) => {
                   style={{
                     flex: "0 0 268px",
                     position: "sticky",
-                    top: "4.75rem",
-                    borderRadius: "var(--radius-lg)",
-                    border: "1px solid var(--border-subtle)",
+                    top: "5.25rem",
+                    borderRadius: "var(--radius-md)",
+                    border: "2px solid var(--border-ink)",
                     boxShadow: "var(--shadow-sm)",
                     backgroundColor: "var(--bg-surface)",
                     overflow: "hidden",

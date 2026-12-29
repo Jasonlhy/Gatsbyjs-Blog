@@ -1,7 +1,7 @@
 .container {
   background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
+  border: 2px solid var(--border-ink);
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
   padding: 1.25rem 1.4rem;
   text-align: left;
@@ -9,9 +9,11 @@
 
 .heading {
   margin: 0 0 0.9rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 2px solid var(--jojo-gold);
   font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-weight: 800;
+  letter-spacing: 0.04em;
   color: var(--text-primary);
 }
 

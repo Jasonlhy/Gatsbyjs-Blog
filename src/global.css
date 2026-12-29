@@ -1,81 +1,82 @@
 /* ==========================================================================
-   Life 4 J — 2027 Editorial Design System
-   Original Royal Cobalt × Crimson Rose with JoJo Gold Accents
+   Life 4 J — JoJo Part 3: Stardust Crusaders Editorial Theme
+   Jotaro Obsidian × Star Gold × Star Platinum Violet × Cairo Sand
    ========================================================================== */
 
 :root {
-  /* Palette primitives */
-  --bg-canvas-light: #f6f6fa;
-  --bg-canvas-dark: #0e1018;
+  /* Light mode: Cairo Desert Parchment + Jotaro Ink + Star Platinum Violet + Gold */
+  --bg-canvas-light: #f4ede0;
+  --bg-canvas-dark: #0b0c15;
 
-  --bg-surface-light: #ffffff;
-  --bg-surface-dark: #161925;
+  --bg-surface-light: #fffdf7;
+  --bg-surface-dark: #141626;
 
-  --bg-subtle-light: #eceef7;
-  --bg-subtle-dark: #202436;
+  --bg-subtle-light: #eae0cc;
+  --bg-subtle-dark: #1e2138;
 
-  --bg-header-light: rgba(246, 246, 250, 0.86);
-  --bg-header-dark: rgba(14, 16, 24, 0.86);
+  /* Jotaro Obsidian header stays bold & iconic in both modes */
+  --bg-header-light: #131524;
+  --bg-header-dark: #090a12;
 
-  --text-primary-light: #141624;
-  --text-primary-dark: #f0f2f8;
+  --text-primary-light: #151726;
+  --text-primary-dark: #f4f1e8;
 
-  --text-secondary-light: #434861;
-  --text-secondary-dark: #b8bfd4;
+  --text-secondary-light: #3d3935;
+  --text-secondary-dark: #c5c9de;
 
-  --text-muted-light: #626884;
-  --text-muted-dark: #8d96b0;
+  --text-muted-light: #635c54;
+  --text-muted-dark: #8f96b8;
 
-  /* Primary: Original Royal Cobalt Indigo */
-  --accent-light: #3949ab;
-  --accent-dark: #7c96ff;
+  /* Primary interactive: Star Platinum Violet (light) / Stardust Cyan (dark) */
+  --accent-light: #5b21b6;
+  --accent-dark: #38bdf8;
 
-  --accent-hover-light: #283593;
-  --accent-hover-dark: #9db1ff;
+  --accent-hover-light: #4c1d95;
+  --accent-hover-dark: #7dd3fc;
 
-  --accent-contrast-light: #ffffff;
-  --accent-contrast-dark: #0d1120;
+  --accent-contrast-light: #fffdf7;
+  --accent-contrast-dark: #0b0c15;
 
-  --accent-soft-light: rgba(57, 73, 171, 0.1);
-  --accent-soft-dark: rgba(124, 150, 255, 0.16);
+  --accent-soft-light: rgba(91, 33, 182, 0.11);
+  --accent-soft-dark: rgba(56, 189, 248, 0.15);
 
-  /* Secondary: Original & JoJo Giorno Crimson Rose */
-  --accent-crimson-light: #d81b60;
-  --accent-crimson-dark: #ff5c93;
+  /* Star Platinum Aura Violet */
+  --jojo-violet-light: #6d28d9;
+  --jojo-violet-dark: #c084fc;
+  --jojo-violet-soft-light: rgba(109, 40, 217, 0.11);
+  --jojo-violet-soft-dark: rgba(192, 132, 252, 0.16);
 
-  --accent-crimson-hover-light: #b81550;
-  --accent-crimson-hover-dark: #ff7aa8;
+  /* Jotaro Chain & DIO The World Gold */
+  --jojo-gold-light: #e5a91a;
+  --jojo-gold-dark: #f4c430;
+  --jojo-gold-ink: #131524;
+  --jojo-gold-soft-light: rgba(229, 169, 26, 0.2);
+  --jojo-gold-soft-dark: rgba(244, 196, 48, 0.18);
 
-  --accent-crimson-contrast-light: #ffffff;
-  --accent-crimson-contrast-dark: #240613;
+  /* Magician's Red / Dramatic Slash Crimson */
+  --jojo-crimson-light: #be123c;
+  --jojo-crimson-dark: #fb4777;
 
-  --accent-crimson-soft-light: rgba(216, 27, 96, 0.1);
-  --accent-crimson-soft-dark: rgba(255, 92, 147, 0.16);
+  /* Crisp manga framing borders & hard offset shadows */
+  --border-ink-light: #181a2c;
+  --border-ink-dark: rgba(244, 196, 48, 0.42);
 
-  /* JoJo Golden Wind accent */
-  --accent-gold-light: #d4940a;
-  --accent-gold-dark: #f5c451;
+  --border-subtle-light: rgba(24, 26, 44, 0.22);
+  --border-subtle-dark: rgba(192, 132, 252, 0.24);
 
-  --border-subtle-light: rgba(20, 22, 36, 0.09);
-  --border-subtle-dark: rgba(240, 242, 248, 0.09);
+  --border-strong-light: #181a2c;
+  --border-strong-dark: #f4c430;
 
-  --border-strong-light: rgba(20, 22, 36, 0.18);
-  --border-strong-dark: rgba(240, 242, 248, 0.18);
+  --code-bg-light: #ede5d4;
+  --code-bg-dark: #191c30;
 
-  --code-bg-light: #f1f2f8;
-  --code-bg-dark: #1b1f2e;
+  --shadow-sm-light: 3px 3px 0 #181a2c;
+  --shadow-sm-dark: 3px 3px 0 rgba(244, 196, 48, 0.28);
 
-  --shadow-sm-light: 0 1px 2px rgba(20, 22, 36, 0.05),
-    0 4px 14px rgba(57, 73, 171, 0.04);
-  --shadow-sm-dark: 0 1px 2px rgba(0, 0, 0, 0.4),
-    0 4px 14px rgba(0, 0, 0, 0.25);
+  --shadow-md-light: 5px 5px 0 #5b21b6;
+  --shadow-md-dark: 5px 5px 0 #f4c430;
 
-  --shadow-md-light: 0 4px 14px rgba(20, 22, 36, 0.07),
-    0 12px 30px rgba(57, 73, 171, 0.08);
-  --shadow-md-dark: 0 4px 16px rgba(0, 0, 0, 0.5),
-    0 12px 32px rgba(0, 0, 0, 0.35);
-
-  /* Fallback assignments for browsers without light-dark() */
+  /* Fallbacks for browsers without light-dark() */
   --bg-canvas: var(--bg-canvas-light);
   --bg-surface: var(--bg-surface-light);
   --bg-subtle: var(--bg-subtle-light);
@@ -87,32 +88,32 @@
   --accent-hover: var(--accent-hover-light);
   --accent-contrast: var(--accent-contrast-light);
   --accent-soft: var(--accent-soft-light);
-  --accent-crimson: var(--accent-crimson-light);
-  --accent-crimson-hover: var(--accent-crimson-hover-light);
-  --accent-crimson-contrast: var(--accent-crimson-contrast-light);
-  --accent-crimson-soft: var(--accent-crimson-soft-light);
-  --accent-gold: var(--accent-gold-light);
+  --jojo-violet: var(--jojo-violet-light);
+  --jojo-violet-soft: var(--jojo-violet-soft-light);
+  --jojo-gold: var(--jojo-gold-light);
+  --jojo-gold-soft: var(--jojo-gold-soft-light);
+  --jojo-crimson: var(--jojo-crimson-light);
+  --border-ink: var(--border-ink-light);
   --border-subtle: var(--border-subtle-light);
   --border-strong: var(--border-strong-light);
   --code-bg: var(--code-bg-light);
   --shadow-sm: var(--shadow-sm-light);
   --shadow-md: var(--shadow-md-light);
 
-  /* Typography & Radii */
+  /* Sharp, decisive Part 3 geometry */
   --font-sans: "Plus Jakarta Sans", "source-han-sans-traditional",
     "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont,
     "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", "source-code-pro", ui-monospace, SFMono-Regular,
     Menlo, Monaco, Consolas, monospace;
 
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 18px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
 
-  /* Native UI theme adaptation */
   color-scheme: light dark;
-  accent-color: var(--accent);
-  scrollbar-color: light-dark(#9399b4, #49506b) light-dark(#eceef7, #161925);
+  accent-color: var(--jojo-gold);
+  scrollbar-color: light-dark(#5b21b6, #f4c430) light-dark(#eae0cc, #141626);
 }
 
 /* Reflect user theme override stored in <meta name="color-scheme"> */
@@ -141,11 +142,12 @@
     --accent-hover: var(--accent-hover-dark);
     --accent-contrast: var(--accent-contrast-dark);
     --accent-soft: var(--accent-soft-dark);
-    --accent-crimson: var(--accent-crimson-dark);
-    --accent-crimson-hover: var(--accent-crimson-hover-dark);
-    --accent-crimson-contrast: var(--accent-crimson-contrast-dark);
-    --accent-crimson-soft: var(--accent-crimson-soft-dark);
-    --accent-gold: var(--accent-gold-dark);
+    --jojo-violet: var(--jojo-violet-dark);
+    --jojo-violet-soft: var(--jojo-violet-soft-dark);
+    --jojo-gold: var(--jojo-gold-dark);
+    --jojo-gold-soft: var(--jojo-gold-soft-dark);
+    --jojo-crimson: var(--jojo-crimson-dark);
+    --border-ink: var(--border-ink-dark);
     --border-subtle: var(--border-subtle-dark);
     --border-strong: var(--border-strong-dark);
     --code-bg: var(--code-bg-dark);
@@ -154,7 +156,6 @@
   }
 }
 
-/* Modern light-dark() tokens (Baseline Widely Available) */
 @supports (color: light-dark(white, black)) {
   :root {
     --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
@@ -174,23 +175,21 @@
       var(--accent-contrast-dark)
     );
     --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
-    --accent-crimson: light-dark(
-      var(--accent-crimson-light),
-      var(--accent-crimson-dark)
+    --jojo-violet: light-dark(var(--jojo-violet-light), var(--jojo-violet-dark));
+    --jojo-violet-soft: light-dark(
+      var(--jojo-violet-soft-light),
+      var(--jojo-violet-soft-dark)
     );
-    --accent-crimson-hover: light-dark(
-      var(--accent-crimson-hover-light),
-      var(--accent-crimson-hover-dark)
+    --jojo-gold: light-dark(var(--jojo-gold-light), var(--jojo-gold-dark));
+    --jojo-gold-soft: light-dark(
+      var(--jojo-gold-soft-light),
+      var(--jojo-gold-soft-dark)
     );
-    --accent-crimson-contrast: light-dark(
-      var(--accent-crimson-contrast-light),
-      var(--accent-crimson-contrast-dark)
+    --jojo-crimson: light-dark(
+      var(--jojo-crimson-light),
+      var(--jojo-crimson-dark)
     );
-    --accent-crimson-soft: light-dark(
-      var(--accent-crimson-soft-light),
-      var(--accent-crimson-soft-dark)
-    );
-    --accent-gold: light-dark(var(--accent-gold-light), var(--accent-gold-dark));
+    --border-ink: light-dark(var(--border-ink-light), var(--border-ink-dark));
     --border-subtle: light-dark(
       var(--border-subtle-light),
       var(--border-subtle-dark)
@@ -231,26 +230,26 @@ body {
 }
 
 ::selection {
-  background-color: var(--accent-crimson-soft);
-  color: var(--text-primary);
+  background-color: var(--jojo-gold);
+  color: var(--jojo-gold-ink);
 }
 
 a {
   color: var(--accent);
   text-decoration: none;
   text-underline-offset: 3px;
-  text-decoration-thickness: 1.5px;
-  transition: color 0.18s ease;
+  text-decoration-thickness: 2px;
+  transition: color 0.16s ease;
 }
 
 a:hover {
-  color: var(--accent-crimson);
+  color: var(--jojo-crimson);
   text-decoration: underline;
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--jojo-gold);
   outline-offset: 3px;
 }
 
@@ -270,14 +269,14 @@ h6 {
   margin: 2.25rem 0 0.85rem;
   color: var(--text-primary);
   font-family: var(--font-sans);
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.25;
-  letter-spacing: -0.018em;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(1.55rem, 1.3rem + 1.1vw, 2.05rem);
+  font-size: clamp(1.6rem, 1.3rem + 1.15vw, 2.15rem);
 }
 
 h2 {
@@ -321,11 +320,14 @@ li > p {
 
 blockquote {
   margin: 1.5rem 0;
-  padding: 0.75rem 1.25rem;
-  border-left: 3px solid var(--accent-gold);
+  padding: 0.85rem 1.25rem;
+  border-left: 4px solid var(--jojo-gold);
+  border-top: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
   background-color: var(--bg-subtle);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  color: var(--text-secondary);
+  color: var(--text-primary);
   font-size: 1rem;
 }
 
@@ -336,8 +338,13 @@ blockquote > :last-child {
 hr {
   margin: 2rem 0;
   border: none;
-  height: 1px;
-  background-color: var(--border-subtle);
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--jojo-gold),
+    var(--jojo-violet),
+    transparent
+  );
 }
 
 table {
@@ -357,7 +364,8 @@ td {
 
 th {
   color: var(--text-primary);
-  font-weight: 600;
+  font-weight: 700;
+  border-bottom: 2px solid var(--jojo-gold);
 }
 
 pre,
@@ -371,7 +379,10 @@ samp {
 .page-title {
   margin-top: 0.25rem;
   font-weight: 800;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
+  display: inline-block;
+  border-bottom: 4px solid var(--jojo-gold);
+  padding-bottom: 0.2rem;
 }
 
 /* ==========================================================================
@@ -381,9 +392,9 @@ samp {
 :not(pre) > code[class*="language-"],
 :not(pre) > code {
   padding: 0.14em 0.42em;
-  border-radius: 6px;
-  background-color: var(--accent-crimson-soft) !important;
-  color: var(--accent-crimson) !important;
+  border-radius: var(--radius-sm);
+  background-color: var(--jojo-violet-soft) !important;
+  color: var(--jojo-violet) !important;
   border: 1px solid var(--border-subtle) !important;
   font-size: 0.85em;
 }
@@ -391,7 +402,8 @@ samp {
 pre[class*="language-"] {
   margin: 1.4rem 0 !important;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-subtle);
+  border: 2px solid var(--border-ink);
+  box-shadow: var(--shadow-sm);
   background-color: var(--code-bg) !important;
   overflow-x: auto;
 }
@@ -408,13 +420,13 @@ pre[class*="language-"] > code {
   line-height: 1.65;
 }
 
-/* Dark-mode Prism syntax token readability (Cobalt × Rose × Gold) */
+/* Dark-mode Prism syntax tokens (Star Platinum Violet × Star Gold × Cyan) */
 @media (prefers-color-scheme: dark) {
   :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
     code[class*="language-"],
   :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
     pre[class*="language-"] {
-    color: #e6eaf5 !important;
+    color: #eef0fb !important;
     text-shadow: none !important;
   }
 
@@ -426,12 +438,12 @@ pre[class*="language-"] > code {
     .token.doctype,
   :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
     .token.cdata {
-    color: #7c85a3 !important;
+    color: #8289ad !important;
   }
 
   :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
     .token.punctuation {
-    color: #9ba3bd !important;
+    color: #a4acc9 !important;
   }
 
   :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
@@ -446,7 +458,7 @@ pre[class*="language-"] > code {
     .token.constant,
   :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
     .token.symbol {
-    color: #ff6b9d !important;
+    color: #fb7185 !important;
   }
 
   :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
@@ -459,7 +471,7 @@ pre[class*="language-"] > code {
     .token.char,
   :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
     .token.builtin {
-    color: #f5c451 !important;
+    color: #f4c430 !important;
   }
 
   :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
@@ -478,14 +490,14 @@ pre[class*="language-"] > code {
     .token.attr-value,
   :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
     .token.keyword {
-    color: #7c96ff !important;
+    color: #c084fc !important;
   }
 
   :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
     .token.function,
   :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
     .token.class-name {
-    color: #67d2ff !important;
+    color: #38bdf8 !important;
   }
 }
 
@@ -493,7 +505,7 @@ pre[class*="language-"] > code {
   code[class*="language-"],
 :root:has(> head > meta[name="color-scheme"][content="dark"])
   pre[class*="language-"] {
-  color: #e6eaf5 !important;
+  color: #eef0fb !important;
   text-shadow: none !important;
 }
 
@@ -501,12 +513,12 @@ pre[class*="language-"] > code {
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .token.prolog,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .token.doctype,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .token.cdata {
-  color: #7c85a3 !important;
+  color: #8289ad !important;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"])
   .token.punctuation {
-  color: #9ba3bd !important;
+  color: #a4acc9 !important;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .token.property,
@@ -515,7 +527,7 @@ pre[class*="language-"] > code {
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .token.number,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .token.constant,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .token.symbol {
-  color: #ff6b9d !important;
+  color: #fb7185 !important;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .token.selector,
@@ -523,7 +535,7 @@ pre[class*="language-"] > code {
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .token.string,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .token.char,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .token.builtin {
-  color: #f5c451 !important;
+  color: #f4c430 !important;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .token.operator,
@@ -536,22 +548,22 @@ pre[class*="language-"] > code {
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .token.atrule,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .token.attr-value,
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .token.keyword {
-  color: #7c96ff !important;
+  color: #c084fc !important;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .token.function,
 :root:has(> head > meta[name="color-scheme"][content="dark"])
   .token.class-name {
-  color: #67d2ff !important;
+  color: #38bdf8 !important;
 }
 
-/* Forced Colors (Windows High Contrast) support */
 @media (forced-colors: active) {
   :root {
+    --border-ink: CanvasText;
     --border-subtle: CanvasText;
     --border-strong: CanvasText;
     --accent: LinkText;
-    --accent-crimson: LinkText;
+    --jojo-gold: Highlight;
   }
 }
 

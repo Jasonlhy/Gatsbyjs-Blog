@@ -94,19 +94,21 @@ const TableOfContent = function (props) {
     <nav aria-label="文章目錄">
       <div
         style={{
-          background: "var(--accent-crimson)",
+          background: "#131524",
+          borderBottom: "3px solid #f4c430",
           margin: "-1.0875rem -1.0875rem 0.9rem",
           padding: "0.85rem 1.1rem",
         }}
       >
         <h3
           style={{
-            color: "var(--accent-crimson-contrast)",
+            color: "#f4c430",
             fontSize: "0.95rem",
+            letterSpacing: "0.04em",
             margin: 0,
           }}
         >
-          在此文章
+          ★ 在此文章
         </h3>
       </div>
       <div dangerouslySetInnerHTML={{ __html: props.toc }} />

@@ -84,41 +84,40 @@
 .floating-menu {
   width: 54px;
   height: 54px;
-  border-radius: 50%;
-  background: var(--accent-crimson);
+  border-radius: 6px;
+  background: #131524;
+  border: 2px solid #f4c430;
   position: fixed;
   bottom: 32px;
   right: 1.25rem;
   cursor: pointer;
   text-align: center;
-  box-shadow: var(--shadow-md);
-  transition: box-shadow 0.2s ease, transform 0.25s ease-out,
-    background-color 0.2s ease;
+  box-shadow: 4px 4px 0 #5b21b6;
+  transition: box-shadow 0.16s ease, transform 0.2s ease-out,
+    background-color 0.16s ease;
   z-index: 35;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: none;
   padding: 0;
   font: inherit;
 }
 
 .floating-menu:focus-visible {
-  outline: 3px solid var(--accent-crimson);
+  outline: 3px solid #f4c430;
   outline-offset: 3px;
 }
 
 .floating-menu .sign {
-  border-radius: 50%;
-  color: var(--accent-crimson-contrast);
   padding: 0;
   margin: 0;
   display: inline-block;
-  height: 58%;
+  height: 54%;
 }
 
 .floating-menu:hover {
-  background: var(--accent-crimson-hover);
+  background: #5b21b6;
+  box-shadow: 4px 4px 0 #f4c430;
 }
 
 .floating-menu[data-menu="open"] {

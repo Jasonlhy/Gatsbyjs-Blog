@@ -183,7 +183,11 @@ const IndexPage = function ({ data }) {
       <SEO title="Life For J" keywords={[`gatsby`, `kpop`, `blog`, `programming`]} />
 
       <section className={styles.hero}>
-        <div>
+        <span className={styles.heroMenacing} aria-hidden="true">
+          ゴゴゴ
+        </span>
+        <div className={styles.heroContent}>
+          <p className={styles.heroKicker}>★ STARDUST LOGBOOK</p>
           <h1 className={styles.heroTitle}>Life 4 J</h1>
           <p className={styles.heroSubtitle}>
             程式筆記、技術探索與每日 K-Pop 新歌速遞。
@@ -198,6 +202,9 @@ const IndexPage = function ({ data }) {
         <div className={styles.sectionHeader}>
           <div className={styles.sectionHeadingGroup}>
             <h2 id="kpop-heading" className={styles.sectionTitle}>
+              <span className={styles.sectionStar} aria-hidden="true">
+                ★
+              </span>
               K-Pop 新歌速遞
             </h2>
             <p className={styles.sectionDesc}>
@@ -382,6 +389,9 @@ const IndexPage = function ({ data }) {
         <section className={styles.latestSection} aria-labelledby="latest-posts-heading">
           <div className={styles.latestHeader}>
             <h2 id="latest-posts-heading" className={styles.sectionTitle}>
+              <span className={styles.sectionStar} aria-hidden="true">
+                ★
+              </span>
               最新文章
             </h2>
             <BlogListLink pagenumber={1} className={styles.viewAllLink}>

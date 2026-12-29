@@ -20,9 +20,11 @@ pre[class*="language-"]:after {
 }
 
 .blog-heading h1 {
-  color: var(--accent-crimson);
+  color: var(--jojo-violet);
   margin-top: 0;
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 3px solid var(--jojo-gold);
+  padding-bottom: 0.35rem;
 }
 
 .blog-post-content {
@@ -32,6 +34,6 @@ pre[class*="language-"]:after {
 
 .blog-post-content blockquote {
   margin-left: 0 !important;
-  padding: 0.75rem 1.25rem;
-  border-left: 3px solid var(--accent-gold);
+  padding: 0.85rem 1.25rem;
+  border-left: 4px solid var(--jojo-gold);
 }

@@ -142,6 +142,9 @@ const Header = function ({ siteTitle, isFullPageLayout, highlightTab }) {
               className={styles.logo}
             />
             <span>{siteTitle}</span>
+            <span className={styles.starMark} aria-hidden="true">
+              ★
+            </span>
           </Link>
 
           <nav aria-label="主要" className={styles.nav}>

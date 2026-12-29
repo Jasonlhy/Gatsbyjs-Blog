@@ -3,16 +3,14 @@ import PropTypes from "prop-types"
 
 const containerStyle = {
   background: "var(--bg-surface)",
-  border: "1px solid var(--border-subtle)",
-  borderRadius: "var(--radius-lg)",
+  border: "2px solid var(--border-ink)",
+  borderRadius: "var(--radius-md)",
   boxShadow: "var(--shadow-sm)",
   padding: "1.5rem 1.75rem",
 }
 
 /**
- * Rounded Default Container with elevated surface tokens
- *
- * Pass the props directly to div container
+ * Framed manga-editorial container with JoJo Part 3 ink border & offset shadow
  */
 const ShadowContainer = ({ style, ...props }) => {
   return <div style={{ ...containerStyle, ...style }} {...props} />
