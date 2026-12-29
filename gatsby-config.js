@@ -145,7 +145,7 @@ module.exports = {
         background_color: `#f4ede0`,
         theme_color: `#131524`,
         display: `minimal-ui`,
-        icon: `src/images/gatsby-icon.png`, // This path is relative to the root of the site.
+        icon: `src/icons/logo.png`, // This path is relative to the root of the site.
       },
     },
     `gatsby-plugin-react-helmet`,

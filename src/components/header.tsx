@@ -137,7 +137,7 @@ const Header = function ({ siteTitle, isFullPageLayout, highlightTab }) {
               key={"website-logo"}
               src={logo}
               alt=""
-              width={38}
+              width={36}
               height={36}
               className={styles.logo}
             />

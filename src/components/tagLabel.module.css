@@ -20,3 +20,10 @@ a.label:hover {
   box-shadow: 2px 2px 0 #5b21b6;
   text-decoration: none;
 }
+
+@media (max-width: 640px) {
+  .label {
+    padding: 0.18rem 0.55rem;
+    font-size: 0.76rem;
+  }
+}

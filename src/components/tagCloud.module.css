@@ -7,17 +7,125 @@
   text-align: left;
 }
 
-.heading {
-  margin: 0 0 0.9rem;
+.headerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
   padding-bottom: 0.45rem;
   border-bottom: 2px solid var(--jojo-gold);
+}
+
+.heading {
+  margin: 0;
   font-size: 0.95rem;
   font-weight: 800;
   letter-spacing: 0.04em;
   color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
 }
 
-.label-container {
-  display: inline-block;
-  margin: 0 0.45rem 0.45rem 0;
+.starMark {
+  color: var(--jojo-gold);
+  font-size: 0.95em;
+  line-height: 1;
+}
+
+.countBadge {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.1rem 0.5rem;
+  white-space: nowrap;
+}
+
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.labelContainer {
+  display: inline-flex;
+}
+
+.toggleRow {
+  margin-top: 0.85rem;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.toggleBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-ink);
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease,
+    border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.toggleBtn:hover,
+.toggleBtn:focus-visible {
+  background-color: #f4c430;
+  border-color: #131524;
+  color: #131524;
+  box-shadow: 2px 2px 0 #5b21b6;
+}
+
+.toggleBtn:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+@media (min-width: 641px) {
+  .extraDesktop {
+    display: none;
+  }
+
+  .toggleMobileOnly {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 1rem 1.05rem;
+  }
+
+  .headerRow {
+    margin-bottom: 0.75rem;
+  }
+
+  .tagList {
+    gap: 0.38rem;
+  }
+
+  .extraMobile {
+    display: none;
+  }
+
+  .toggleRow {
+    margin-top: 0.75rem;
+  }
+
+  .toggleBtn {
+    width: 100%;
+    padding: 0.48rem 0.85rem;
+    font-size: 0.82rem;
+  }
 }
