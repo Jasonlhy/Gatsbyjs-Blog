@@ -39,3 +39,11 @@ npm run build
 
 - Build image: **Amazon Linux:2023** (Node.js 22)
 - Build spec: [`amplify.yml`](./amplify.yml) (runs `npm ci` + `npm run build` and deploys `public/`)
+
+## Font Loading & Performance
+
+- Self-hosted Latin variable fonts (`Plus Jakarta Sans` & `JetBrains Mono`) live in [`static/fonts/`](./static/fonts/) and are preloaded at the top of `<head>` via [`gatsby-ssr.js`](./gatsby-ssr.js) (`fetchpriority="low"` on the secondary monospace font).
+- Uses `font-display: optional` and `font-size-adjust: from-font` in [`src/global.css`](./src/global.css) to prevent post-load font flashes (FOUT) and layout shifts.
+- Traditional Chinese renders instantaneously with native OS fonts (`PingFang HK`, `PingFang TC`, `Noto Sans TC`, `Microsoft JhengHei`) — zero external font domains or Typekit JS loaders.
+- See [`docs/font-optimization.md`](./docs/font-optimization.md) for the full architecture and rationale.
+
