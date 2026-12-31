@@ -4,9 +4,72 @@
  * See: https://www.gatsbyjs.com/docs/reference/config-files/gatsby-node/
  */
 
+const fs = require("fs")
 const path = require("path")
 const { createFilePath } = require("gatsby-source-filesystem")
 const _ = require("lodash")
+
+/**
+ * Strip markdown syntax into compact plain text for client-side search indexing.
+ */
+function stripMarkdownForSearch(raw = "") {
+  return String(raw)
+    .replace(/\{%[\s\S]*?%\}/g, " ") // remove legacy Hexo shortcodes
+    .replace(/```[\w-]*\n?/g, " ") // remove fenced code delimiters while keeping code text
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ") // remove markdown images
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1") // keep link labels, drop URLs
+    .replace(/<[^>]+>/g, " ") // strip inline HTML tags
+    .replace(/[#>*_`~|]+/g, " ") // strip markdown punctuation
+    .replace(/\s+/g, " ")
+    .trim()
+}
+
+async function generateSearchIndex(graphql) {
+  const result = await graphql(`
+    {
+      allMarkdownRemark(
+        sort: { frontmatter: { date: DESC } }
+        limit: 2000
+      ) {
+        edges {
+          node {
+            fields {
+              slug
+            }
+            excerpt(pruneLength: 160)
+            rawMarkdownBody
+            frontmatter {
+              title
+              date(formatString: "YYYY-MM-DD")
+              tags
+            }
+          }
+        }
+      }
+    }
+  `)
+
+  if (result.errors) {
+    throw result.errors
+  }
+
+  const indexData = result.data.allMarkdownRemark.edges.map(({ node }) => ({
+    slug: node.fields.slug,
+    title: node.frontmatter.title || "",
+    date: node.frontmatter.date || "",
+    tags: Array.isArray(node.frontmatter.tags) ? node.frontmatter.tags : [],
+    excerpt: node.excerpt || "",
+    content: stripMarkdownForSearch(node.rawMarkdownBody),
+  }))
+
+  const publicDir = path.join(__dirname, "public")
+  fs.mkdirSync(publicDir, { recursive: true })
+  fs.writeFileSync(
+    path.join(publicDir, "search-index.json"),
+    JSON.stringify(indexData),
+    "utf8"
+  )
+}
 
 /**
  * Create blog pages dynamically from markdown files
@@ -143,6 +206,7 @@ exports.createPages = async ({ actions, graphql }) => {
 
   await createBlogPages(graphql, createPage);
   await createTagPages(graphql, createPage);
+  await generateSearchIndex(graphql);
 
   // const createPagePromises = [
   //   createBlogPages(graphql, createPage),

@@ -1,9 +1,10 @@
 import { Link } from "gatsby"
 import PropTypes from "prop-types"
-import React, { useEffect } from "react"
+import React, { useCallback, useEffect, useState } from "react"
 
 import logo from "../icons/logo_transparent.png"
 import BlogListLink from "../components/blogListLink"
+import SearchModal from "./searchModal"
 import * as styles from "./header.module.css"
 
 const STORAGE_KEY = "color-scheme"
@@ -69,10 +70,31 @@ const MoonIcon = () => (
   </svg>
 )
 
+const SearchIcon = () => (
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <circle cx="11" cy="11" r="8" />
+    <path d="m21 21-4.3-4.3" />
+  </svg>
+)
+
 /**
  * Header of all Layouts
  */
 const Header = function ({ siteTitle, isFullPageLayout, highlightTab }) {
+  const [searchOpen, setSearchOpen] = useState(false)
+  const openSearch = useCallback(() => setSearchOpen(true), [])
+  const closeSearch = useCallback(() => setSearchOpen(false), [])
+
   const isBlogPage =
     (typeof window !== "undefined" &&
       window.location.pathname.includes("blogs")) ||
@@ -82,6 +104,11 @@ const Header = function ({ siteTitle, isFullPageLayout, highlightTab }) {
     (typeof window !== "undefined" &&
       window.location.pathname.includes("reference")) ||
     highlightTab === "reference"
+
+  const isSearchPage =
+    (typeof window !== "undefined" &&
+      window.location.pathname.includes("search")) ||
+    highlightTab === "search"
 
   useEffect(() => {
     const syncFromStorage = () => {
@@ -172,22 +199,44 @@ const Header = function ({ siteTitle, isFullPageLayout, highlightTab }) {
           </nav>
         </div>
 
-        <button
-          type="button"
-          className={styles.themeBtn}
-          onClick={handleToggleTheme}
-          title="切換深淺色主題"
-        >
-          <span className={styles.iconToLight}>
-            <SunIcon />
-            <span className="sr-only">切換至淺色主題</span>
-          </span>
-          <span className={styles.iconToDark}>
-            <MoonIcon />
-            <span className="sr-only">切換至深色主題</span>
-          </span>
-        </button>
+        <div className={styles.actions}>
+          <button
+            type="button"
+            className={`${styles.searchBtn} ${
+              isSearchPage ? styles.searchBtnActive : ""
+            }`}
+            onClick={openSearch}
+            aria-label="搜尋文章（快捷鍵 ⌘K 或 /）"
+            title="搜尋文章 (⌘K / Ctrl+K)"
+          >
+            <SearchIcon />
+            <span className={styles.searchLabel}>搜尋</span>
+            <kbd className={styles.searchKbd}>⌘K</kbd>
+          </button>
+
+          <button
+            type="button"
+            className={styles.themeBtn}
+            onClick={handleToggleTheme}
+            title="切換深淺色主題"
+          >
+            <span className={styles.iconToLight}>
+              <SunIcon />
+              <span className="sr-only">切換至淺色主題</span>
+            </span>
+            <span className={styles.iconToDark}>
+              <MoonIcon />
+              <span className="sr-only">切換至深色主題</span>
+            </span>
+          </button>
+        </div>
       </div>
+
+      <SearchModal
+        isOpen={searchOpen}
+        onOpen={openSearch}
+        onClose={closeSearch}
+      />
     </header>
   )
 }
